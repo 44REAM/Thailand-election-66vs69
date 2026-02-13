@@ -35,6 +35,18 @@ st.set_page_config(
 # Custom CSS for better styling
 st.markdown("""
     <style>
+    /* FORCE DARK THEME STRUCTURE */
+    .stApp {
+        background-color: #0E1117;
+        color: #FAFAFA;
+    }
+    header[data-testid="stHeader"] {
+        background-color: #0E1117 !important;
+    }
+    section[data-testid="stSidebar"] {
+        background-color: #262730;
+    }
+    
     .main {
         padding: 0rem 1rem;
     }
@@ -148,8 +160,6 @@ def calculate_transitions(winners_old, winners_new):
         how='outer',
         suffixes=('_2023', '_2026')
     )
-    print(len(transitions[transitions['party_name_2023'].isna()]))
-    print(len(transitions[transitions['party_name_2026'].isna()]))
     transitions['party_name_2023'] = transitions['party_name_2023'].fillna('ไม่มีข้อมูล')
     transitions['party_name_2026'] = transitions['party_name_2026'].fillna('ไม่มีข้อมูล')
     transitions['transition'] = transitions['party_name_2023'] + ' → ' + transitions['party_name_2026']
